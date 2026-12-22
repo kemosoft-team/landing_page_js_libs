@@ -17,13 +17,25 @@ let saqueHabilitado;
 let controlNoOpportunity = false;
 
 /* REDIRECIONAMENTO E INTEGRAÇÕES EXTERNAS */
+function getFgtsWhatsappUrl(cpfValue = federalId) {
+  let storedCpf;
+  try {
+    storedCpf = JSON.parse(localStorage.getItem("dataQualification") || "null")?.federalId;
+  } catch (error) {
+    storedCpf = "";
+  }
+  const cpf = String(cpfValue || new URLSearchParams(window.location.search).get("federalId") || storedCpf || "").replace(/\D/g, "");
+  const message = `Olá, vim do site da Consigmais para simular FGTS.` + (cpf ? ` Meu CPF é ${cpf}.` : "");
+  return `https://wa.me/558440420474?text=${encodeURIComponent(message)}`;
+}
+
 function callback(urlCallBack) {
     console.log(urlCallBack);
     axios.post(`https://api.retool.com/v1/workflows/e166680b-6824-49f8-9801-fdb55e7588d2/startTrigger?workflowApiKey=retool_wk_18c231a430cc43159f83b873c786b9c9`, {
         "callbackUrl": urlCallBack
     })
         .then((response) => {
-            window.location.href = "https://wa.me/558440420474";
+            window.location.href = getFgtsWhatsappUrl();
         })
         .catch(function (error) {
             console.log(error, "Erro no post n8n");

@@ -20,10 +20,20 @@ let leadId;
 let pipelineSlug;
 let menorIdade = false;
 
+function getInssWhatsappUrl(cpfValue = federalId) {
+  let storedCpf;
+  try {
+    storedCpf = JSON.parse(localStorage.getItem("dataQualification") || "null")?.federalId;
+  } catch (error) {
+    storedCpf = "";
+  }
+  const cpf = String(cpfValue || new URLSearchParams(window.location.search).get("federalId") || storedCpf || "").replace(/\D/g, "");
+  const message = `Olá, vim do site da Consigmais para simular INSS.` + (cpf ? ` Meu CPF é ${cpf}.` : "");
+  return `https://wa.me/558440420474?text=${encodeURIComponent(message)}`;
+}
+
 function redirectWhatsapp() {
-  const cpf = federalId.replace(/\D/g, "");
-  const message = `Olá, vim do site do INSS e gostaria de concluir minha solicitação! Meu CPF é ${cpf}.`;
-  window.location.href = `https://wa.me/5584996664298?text=${encodeURIComponent(message)}`;
+  window.location.href = getInssWhatsappUrl();
 }
 
 function callback(urlCallBack) {
@@ -37,7 +47,7 @@ function callback(urlCallBack) {
       }
     )
     .then((response) => {
-      window.location.href = "https://wa.me/558440429946";
+      window.location.href = getInssWhatsappUrl();
     })
     .catch(function (error) {
       console.log(error, "Erro no post n8n");
@@ -473,7 +483,7 @@ function qualification() {
                   localStorage.setItem("attemptsBenefit", attemptsBenefit);
                 } else {
                   window.open(
-                    "https://wa.me/558482001436?text=Ol%C3%A1%2C%20gostaria%20de%20concluir%20minha%20solicita%C3%A7%C3%A3o!",
+                    getInssWhatsappUrl(federalId),
                     "_blank"
                   );
                 }
@@ -488,7 +498,7 @@ function qualification() {
                   localStorage.setItem("attemptsBenefit", attemptsBenefit);
                 } else {
                   window.open(
-                    "https://wa.me/558482001436?text=Ol%C3%A1%2C%20gostaria%20de%20concluir%20minha%20solicita%C3%A7%C3%A3o!",
+                    getInssWhatsappUrl(federalId),
                     "_blank"
                   );
                 }

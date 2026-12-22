@@ -201,9 +201,10 @@ function validateMod11Digit(code, numDig, limMult, x10) {
 }
 
 /* scripts */
-function redirectToWhatsApp() {
+function redirectToWhatsApp(federalId = document.querySelector('[data-brz-label="CPF"]')?.value) {
   const phone = "+558440420474";
-  const message = "Olá! Quero continuar minha simulação do consignado privado!";
+  const cpf = String(federalId || "").replace(/\D/g, "");
+  const message = "Olá, vim do site da Consigmais para simular CLT." + (cpf ? ` Meu CPF é ${cpf}.` : "");
 
   const numericPhone = phone.replace(/\D/g, "");
   const encodedMessage = encodeURIComponent(message);
@@ -407,7 +408,7 @@ async function criar_contato(fullName, whatsapp, federalId, birth) {
       /* document.querySelector("#btnAuthorize").click();
       startCountdown(30); */
 
-      redirectToWhatsApp();
+      redirectToWhatsApp(federalId_replaced);
     })
     .catch(async (error) => {
       button.removeAttribute("disabled");

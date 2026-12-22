@@ -342,6 +342,18 @@ function redirectLink() {
     }
 }
 
+function getFgtsWhatsappUrl(cpfValue = federalId) {
+  let storedCpf;
+  try {
+    storedCpf = JSON.parse(localStorage.getItem("dataQualification") || "null")?.federalId;
+  } catch (error) {
+    storedCpf = "";
+  }
+  const cpf = String(cpfValue || new URLSearchParams(window.location.search).get("federalId") || storedCpf || "").replace(/\D/g, "");
+  const message = `Olá, vim do site da Consigmais para simular FGTS.` + (cpf ? ` Meu CPF é ${cpf}.` : "");
+  return `https://wa.me/558440420474?text=${encodeURIComponent(message)}`;
+}
+
 function callback(urlCallBack) {
     console.log(urlCallBack);
 
@@ -349,7 +361,7 @@ function callback(urlCallBack) {
         "callbackUrl": urlCallBack
     })
         .then((response) => {
-            window.location.href = "https://wa.me/558440420474";
+            window.location.href = getFgtsWhatsappUrl();
         })
         .catch(function (error) {
             console.log(error, "Erro no post n8n");
