@@ -29,7 +29,7 @@ function getInssWhatsappUrl(cpfValue = federalId) {
   }
   const cpf = String(cpfValue || new URLSearchParams(window.location.search).get("federalId") || storedCpf || "").replace(/\D/g, "");
   const message = `Olá, vim do site da Consigmais para simular INSS.` + (cpf ? ` Meu CPF é ${cpf}.` : "");
-  return `https://wa.me/558440420474?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/558440421006?text=${encodeURIComponent(message)}`;
 }
 
 function redirectWhatsapp() {

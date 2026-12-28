@@ -1,5 +1,5 @@
 let registerCustomerUrl = 'https://api2.kemosoft.com.br/api:lp/offer-request-start';
-let whatsappNumber = '558440420474';
+let whatsappNumber = '558440421006';
 
 async function getContactBrandInfo(){
 
